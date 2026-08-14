@@ -1,0 +1,12 @@
+.git
+.github
+.gitignore
+README.md
+*.md
+node_modules
+.DS_Store
+.vscode
+docker-compose.yml
+*.zip
+.git*
+*.log

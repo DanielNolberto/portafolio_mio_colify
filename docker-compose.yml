@@ -1,0 +1,27 @@
+# ============================================================
+# docker-compose.yml — Portafolio Daniel Nolberto
+# Útil para pruebas locales y como referencia para Coolify
+# (que también soporta despliegue vía Docker Compose).
+# ============================================================
+
+services:
+  portafolio-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: portafolio-nolberto:latest
+    container_name: portafolio_daniel
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - PORT=8080
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+
+# Uso local:
+#   docker compose up --build
+#   Abrir: http://localhost:8080

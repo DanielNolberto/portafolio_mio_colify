@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniel Nolberto - Portafolio Profesional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        ideBg: '#0d1117',
+                        ideCard: '#161b22',
+                        ideBorder: '#30363d',
+                        keyword: '#ff7b72',
+                        string: '#a5d6ff',
+                        comment: '#8b949e',
+                        function: '#d2a8ff',
+                        accent: '#10b981', /* Matrix/Terminal Green */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace', 'Consolas'],
+                    },
+                    animation: {
+                        'blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Inter:wght@300;400;600;700&display=swap');
+        
+        body { transition: background-color 0.3s, color 0.3s; }
+        
+        /* Custom Scrollbar IDE Style */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #0d1117; }
+        ::-webkit-scrollbar-thumb { background: #30363d; border-radius: 5px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8b949e; }
+        html:not(.dark) ::-webkit-scrollbar-track { background: #f3f4f6; }
+        html:not(.dark) ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+
+        /* Navigation Bracket Effect */
+        .nav-link { position: relative; padding: 0 5px; transition: color 0.3s; }
+        .nav-link::before { content: '['; position: absolute; left: -10px; opacity: 0; transform: translateX(10px); transition: all 0.3s ease; color: #10b981; font-weight: bold; }
+        .nav-link::after { content: ']'; position: absolute; right: -10px; opacity: 0; transform: translateX(-10px); transition: all 0.3s ease; color: #10b981; font-weight: bold; }
+        .nav-link:hover::before { opacity: 1; transform: translateX(0); }
+        .nav-link:hover::after { opacity: 1; transform: translateX(0); }
+        .nav-link.active-nav { color: #10b981; }
+        .nav-link.active-nav::before, .nav-link.active-nav::after { opacity: 1; transform: translateX(0); }
+
+        /* Scroll Reveal Animations */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* IDE Window & Grid Patterns */
+        .bg-grid {
+            background-image: linear-gradient(to right, rgba(139, 148, 158, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(139, 148, 158, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        
+        .photo-placeholder {
+            background: repeating-linear-gradient(45deg, rgba(16, 185, 129, 0.1) 0px, rgba(16, 185, 129, 0.1) 2px, transparent 2px, transparent 8px);
+        }
+
+        /* Typewriter Cursor */
+        .cursor-blink::after { content: '█'; animation: blink 1s step-end infinite; color: #10b981; margin-left: 2px; }
+    </style>
+</head>
+<body class="bg-white text-gray-900 dark:bg-ideBg dark:text-gray-300 font-mono antialiased selection:bg-accent/30 selection:text-accent overflow-x-hidden bg-grid">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 bg-white/90 dark:bg-ideBg/90 backdrop-blur-md border-b border-gray-200 dark:border-ideBorder transition-colors shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 font-mono text-xl font-bold text-gray-900 dark:text-white group cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <span class="text-keyword">const</span> <span class="text-function">dev</span> = <span class="text-accent">'Daniel'</span>;
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8 text-sm font-medium">
+                        <a href="#inicio" class="nav-link" data-i18n="nav-home">Inicio</a>
+                        <a href="#acerca" class="nav-link" data-i18n="nav-about">Acerca</a>
+                        <a href="#skills" class="nav-link" data-i18n="nav-skills">Skills</a>
+                        <a href="#proyectos" class="nav-link" data-i18n="nav-projects">Proyectos</a>
+                        <a href="#contacto" class="nav-link" data-i18n="nav-contact">Contacto</a>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="lang-toggle" class="text-gray-500 hover:text-accent transition-colors text-sm border border-gray-300 dark:border-ideBorder rounded px-2 py-1 font-bold">EN</button>
+                    <button id="theme-toggle" class="text-gray-500 hover:text-accent transition-colors">
+                        <i class="fas fa-moon text-lg" id="theme-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="h-0.5 w-full bg-transparent">
+            <div class="h-full bg-accent w-0 transition-all duration-300" id="scroll-progress"></div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Terminal Style) -->
+    <section id="inicio" class="pt-32 pb-20 md:pt-48 md:pb-28 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-12 min-h-screen">
+        <div class="flex-1 text-left w-full reveal">
+            <div class="bg-gray-100 dark:bg-ideCard rounded-lg border border-gray-300 dark:border-ideBorder overflow-hidden shadow-xl">
+                <!-- Terminal Header -->
+                <div class="bg-gray-200 dark:bg-[#0d1117] px-4 py-2 flex items-center border-b border-gray-300 dark:border-ideBorder">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div class="mx-auto text-xs text-gray-500 dark:text-comment font-sans">bash - daniel@portfolio:~</div>
+                </div>
+                <!-- Terminal Body -->
+                <div class="p-6 md:p-8 font-mono text-sm md:text-base">
+                    <p class="mb-2 text-gray-500 dark:text-comment"><span class="text-accent">daniel@portfolio</span>:<span class="text-string">~</span>$ ./start.sh</p>
+                    <p class="text-accent mb-4" data-i18n="hero-greeting">> Iniciando sistema...</p>
+                    <h1 class="text-3xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">
+                        <span class="text-keyword">let</span> name = <br class="md:hidden">
+                        <span class="text-string cursor-blink typewriter" id="hero-name-type">"Daniel Nolberto"</span>;
+                    </h1>
+                    <h2 class="text-lg md:text-xl text-gray-700 dark:text-gray-400 mb-6" data-i18n="hero-title">// Desarrollador Junior & Especialista en Automatización</h2>
+                    <p class="text-gray-600 dark:text-comment mb-8 leading-relaxed max-w-xl" data-i18n="hero-desc">/* Apasionado por el desarrollo de soluciones innovadoras, enfocándome en automatizar y optimizar procesos industriales. */</p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#proyectos" class="bg-accent hover:bg-emerald-400 text-gray-900 px-6 py-2 rounded font-bold transition-all transform hover:-translate-y-1 hover:shadow-[0_0_15px_rgba(16,185,129,0.5)]" data-i18n="hero-btn-projects">ejecutar(proyectos)</a>
+                        <a href="#contacto" class="border border-gray-400 dark:border-comment text-gray-700 dark:text-gray-300 hover:border-accent hover:text-accent px-6 py-2 rounded font-bold transition-all transform hover:-translate-y-1" data-i18n="hero-btn-contact">contactar()</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex-1 flex justify-center reveal reveal-delay-2">
+            <div class="relative w-64 h-64 md:w-80 md:h-80 group">
+                <div class="absolute inset-0 border-2 border-accent rounded-lg transform translate-x-4 translate-y-4 opacity-50 group-hover:translate-x-6 group-hover:translate-y-6 transition-transform duration-500"></div>
+                <!-- Photo -->
+                <div class="absolute inset-0 bg-gray-100 dark:bg-ideCard rounded-lg border-2 border-gray-300 dark:border-ideBorder overflow-hidden flex items-center justify-center z-10">
+                    <img src="img/Myportrait.png" alt="Daniel Nolberto" class="w-full h-full object-cover rounded-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="acerca" class="py-24 border-t border-gray-200 dark:border-ideBorder relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white"><span class="text-comment">//</span> <span data-i18n="about-title">Acerca de Mí</span></h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="reveal reveal-delay-1 space-y-6 text-gray-700 dark:text-gray-300 leading-relaxed font-sans text-lg">
+                    <p data-i18n="about-p1">Soy un Desarrollador de Software enfocado en aplicar metodologías y lenguajes clave para automatizar y optimizar procesos industriales, garantizando la mejora de la eficiencia operativa.</p>
+                    <p data-i18n="about-p2">Mi objetivo es construir soluciones sólidas que resuelvan problemas reales, combinando el desarrollo de software con la comprensión de infraestructuras y procesos.</p>
+                </div>
+                
+                <div class="reveal reveal-delay-2 bg-gray-50 dark:bg-ideCard p-6 rounded-lg border border-gray-200 dark:border-ideBorder font-mono text-sm shadow-lg">
+                    <div class="text-comment mb-4">/**<br> * Formación Académica & Certificaciones<br> */</div>
+                    <div class="mb-6 pl-4 border-l-2 border-accent">
+                        <h4 class="font-bold text-gray-900 dark:text-function text-base" data-i18n="edu-degree">Técnico en Desarrollo de Software</h4>
+                        <p class="text-gray-600 dark:text-string" data-i18n="edu-uni">Universidad Tecnológica del Norte de Coahuila</p>
+                        <p class="text-comment mt-1">2023 - 2025</p>
+                    </div>
+                    <div class="pl-4 border-l-2 border-keyword">
+                        <h4 class="font-bold text-gray-900 dark:text-keyword mb-2 text-base" data-i18n="cert-title">Certificaciones</h4>
+                        <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+                            <li><span class="text-accent">>></span> CCNA Introducción a las redes (CISCO)</li>
+                            <li><span class="text-accent">>></span> Asistencia técnica (Coursera)</li>
+                            <li><span class="text-accent">>></span> Microsoft Power Apps (Udemy)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills (JSON Array Style) -->
+    <section id="skills" class="py-24 bg-gray-50 dark:bg-[#0a0d12] border-t border-gray-200 dark:border-ideBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white"><span class="text-comment">/*</span> <span data-i18n="skills-title">Habilidades Técnicas</span> <span class="text-comment">*/</span></h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal reveal-delay-1">
+                <!-- Backend Object -->
+                <div class="bg-white dark:bg-ideCard p-6 rounded border border-gray-200 dark:border-ideBorder hover:border-accent dark:hover:border-accent transition-colors shadow-sm group">
+                    <div class="text-keyword mb-2">const <span class="text-function">backendSkills</span> = [</div>
+                    <div class="pl-8 space-y-2 text-string">
+                        "PHP", <i class="fab fa-php text-indigo-500 float-right opacity-50 group-hover:opacity-100 transition-opacity"></i><br>
+                        "Laravel", <i class="fab fa-laravel text-red-500 float-right opacity-50 group-hover:opacity-100 transition-opacity"></i><br>
+                        "Python", <i class="fab fa-python text-yellow-500 float-right opacity-50 group-hover:opacity-100 transition-opacity"></i><br>
+                        "MySQL", <i class="fas fa-database text-blue-400 float-right opacity-50 group-hover:opacity-100 transition-opacity"></i><br>
+                        "Pytest"
+                    </div>
+                    <div class="text-keyword mt-2">];</div>
+                </div>
+
+                <!-- Frontend Object -->
+                <div class="bg-white dark:bg-ideCard p-6 rounded border border-gray-200 dark:border-ideBorder hover:border-accent dark:hover:border-accent transition-colors shadow-sm group">
+                    <div class="text-keyword mb-2">const <span class="text-function">frontendSkills</span> = [</div>
+                    <div class="pl-8 space-y-2 text-string">
+                        "JavaScript", <i class="fab fa-js text-yellow-400 float-right opacity-50 group-hover:opacity-100 transition-opacity"></i><br>
+                        "Vue.js", <i class="fab fa-vuejs text-emerald-500 float-right opacity-50 group-hover:opacity-100 transition-opacity"></i><br>
+                        "shadcn-vue", <br>
+                        "HTML5 / CSS" <i class="fab fa-html5 text-orange-500 float-right opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                    </div>
+                    <div class="text-keyword mt-2">];</div>
+                </div>
+
+                <!-- Tools Object -->
+                <div class="bg-white dark:bg-ideCard p-6 rounded border border-gray-200 dark:border-ideBorder hover:border-accent dark:hover:border-accent transition-colors shadow-sm group">
+                    <div class="text-keyword mb-2">const <span class="text-function">toolsAndInfra</span> = {</div>
+                    <div class="pl-8 text-string">
+                        "microsoft": "Power Apps",<br>
+                        "package_manager": "Composer",<br>
+                        "hardware": "Arduino IDE",<br>
+                        "office": "Excel"
+                    </div>
+                    <div class="text-keyword mt-2">};</div>
+                </div>
+
+                <!-- Soft Skills Object -->
+                <div class="bg-white dark:bg-ideCard p-6 rounded border border-gray-200 dark:border-ideBorder hover:border-accent dark:hover:border-accent transition-colors shadow-sm group">
+                    <div class="text-keyword mb-2">const <span class="text-function">softSkills</span> = {</div>
+                    <div class="pl-8 text-string">
+                        "teamwork": true,<br>
+                        "adaptability": true,<br>
+                        "problem_solving": true,<br>
+                        "english_level": "B1"
+                    </div>
+                    <div class="text-keyword mt-2">};</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience & Projects -->
+    <section id="proyectos" class="py-24 border-t border-gray-200 dark:border-ideBorder relative">
+        <!-- Decorative vertical line -->
+        <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gray-200 dark:bg-ideBorder hidden md:block"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="reveal mb-16 text-center md:bg-white md:dark:bg-ideBg md:inline-block md:px-8 md:relative md:left-1/2 md:-translate-x-1/2 z-10">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white"><span class="text-keyword">&lt;</span><span data-i18n="exp-title">Experiencia y Proyectos</span> <span class="text-keyword">/&gt;</span></h2>
+            </div>
+
+            <div class="space-y-16">
+                <!-- Proy 1 -->
+                <div class="reveal flex flex-col md:flex-row justify-between items-center w-full">
+                    <div class="md:w-5/12 mb-4 md:mb-0 text-left md:text-right">
+                        <span class="text-accent font-bold font-sans">Ago 2026 - Oct 2026</span>
+                    </div>
+                    <div class="hidden md:flex items-center justify-center w-8 h-8 bg-accent rounded-full border-4 border-white dark:border-ideBg z-10"></div>
+                    <div class="w-full md:w-5/12">
+                        <div class="bg-gray-50 dark:bg-ideCard p-6 rounded-lg border border-gray-200 dark:border-ideBorder hover:-translate-y-1 hover:shadow-[5px_5px_0px_rgba(16,185,129,0.2)] transition-all">
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1" data-i18n="p1-title">Farmacias Vida - Finanzas y Reportes</h3>
+                            <p class="text-xs text-comment mb-4 font-sans">Proyecto para empresa</p>
+                            <p class="text-gray-700 dark:text-gray-300 mb-4 font-sans text-sm" data-i18n="p1-desc">Desarrollo de un sistema para la visualización y gestión integral de las finanzas de la farmacia. Incluye la generación automatizada de reportes detallados en formato Excel.</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                                <span class="text-keyword">Laravel</span>
+                                <span class="text-function">Vue.js</span>
+                                <span class="text-string">MySQL</span>
+                                <span class="text-gray-500">PHP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Proy 2 -->
+                <div class="reveal flex flex-col md:flex-row-reverse justify-between items-center w-full">
+                    <div class="md:w-5/12 mb-4 md:mb-0 text-left">
+                        <span class="text-accent font-bold font-sans">Jun 2026 - Ago 2026</span>
+                    </div>
+                    <div class="hidden md:flex items-center justify-center w-8 h-8 bg-gray-300 dark:bg-ideBorder rounded-full border-4 border-white dark:border-ideBg z-10"></div>
+                    <div class="w-full md:w-5/12 text-left md:text-right">
+                        <div class="bg-gray-50 dark:bg-ideCard p-6 rounded-lg border border-gray-200 dark:border-ideBorder hover:-translate-y-1 hover:shadow-[-5px_5px_0px_rgba(16,185,129,0.2)] transition-all">
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1" data-i18n="p2-title">Farmacias Vida - Sistema de Turnos</h3>
+                            <p class="text-xs text-comment mb-4 font-sans">Proyecto para empresa</p>
+                            <p class="text-gray-700 dark:text-gray-300 mb-4 font-sans text-sm" data-i18n="p2-desc">Aplicación web moderna para la gestión eficiente de pacientes y filas de espera en la recepción. Arquitectura robusta e interfaz reactiva.</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-mono md:justify-end">
+                                <span class="text-keyword">Laravel</span>
+                                <span class="text-function">Vue.js</span>
+                                <span class="text-gray-500">shadcn-vue</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exp 1 -->
+                <div class="reveal flex flex-col md:flex-row justify-between items-center w-full">
+                    <div class="md:w-5/12 mb-4 md:mb-0 text-left md:text-right">
+                        <span class="text-keyword font-bold font-sans">Experiencia Laboral</span>
+                    </div>
+                    <div class="hidden md:flex items-center justify-center w-8 h-8 bg-gray-300 dark:bg-ideBorder rounded-full border-4 border-white dark:border-ideBg z-10"></div>
+                    <div class="w-full md:w-5/12">
+                        <div class="bg-gray-50 dark:bg-ideCard p-6 rounded-lg border border-gray-200 dark:border-ideBorder hover:-translate-y-1 transition-transform">
+                            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-1" data-i18n="exp1-title">Constellation Brands</h3>
+                            <p class="text-xs text-comment mb-4 font-sans">Practicante de Desarrollo</p>
+                            <p class="text-gray-700 dark:text-gray-300 mb-4 font-sans text-sm" data-i18n="exp1-desc">Lideré el desarrollo de la aplicación móvil "Instructivos Brew" para centralizar capacitaciones e instructivos en Limpieza Especializada.</p>
+                            <div class="flex flex-wrap gap-2 text-xs font-mono">
+                                <span class="text-string">Power Apps</span>
+                                <span class="text-function">SharePoint</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Maps -->
+    <section id="contacto" class="py-24 bg-gray-50 dark:bg-[#0a0d12] border-y border-gray-200 dark:border-ideBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal mb-12">
+                <h2 class="text-3xl font-bold text-gray-900 dark:text-white"><span class="text-function">require</span>(<span class="text-string">'./contacto'</span>);</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="reveal reveal-delay-1">
+                    <p class="text-gray-700 dark:text-comment mb-8 font-sans" data-i18n="contact-desc">¿Tienes alguna oportunidad en mente? Envía un request o contáctame por mis redes.</p>
+                    
+                    <div class="space-y-6 mb-8 font-mono text-sm">
+                        <a href="mailto:danni.nolberto25@gmail.com" class="flex items-center space-x-4 text-gray-700 dark:text-gray-300 hover:text-accent transition-colors group">
+                            <i class="fas fa-envelope text-xl w-6"></i>
+                            <span><span class="text-keyword">email</span>: <span class="text-string">"danni.nolberto25@gmail.com"</span></span>
+                        </a>
+                        <a href="tel:+522293901527" class="flex items-center space-x-4 text-gray-700 dark:text-gray-300 hover:text-accent transition-colors group">
+                            <i class="fas fa-terminal text-xl w-6"></i>
+                            <span><span class="text-keyword">tel</span>: <span class="text-function">+52 229-390-1527</span></span>
+                        </a>
+                    </div>
+
+                    <div class="flex space-x-4 text-2xl">
+                        <a href="https://github.com/DanielNolberto" target="_blank" class="text-gray-500 hover:text-white transition-colors transform hover:scale-110"><i class="fab fa-github"></i></a>
+                        <a href="https://twitter.com/danielrxa" target="_blank" class="text-gray-500 hover:text-[#1DA1F2] transition-colors transform hover:scale-110"><i class="fab fa-x-twitter"></i></a>
+                        <a href="https://instagram.com/danielrxa" target="_blank" class="text-gray-500 hover:text-[#E1306C] transition-colors transform hover:scale-110"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <!-- Terminal Form - Variables modificadas -->
+                <div class="reveal reveal-delay-2">
+                    <div class="bg-white dark:bg-ideCard rounded-lg border border-gray-200 dark:border-ideBorder overflow-hidden shadow-lg">
+                        <div class="bg-gray-100 dark:bg-[#0d1117] px-4 py-2 border-b border-gray-200 dark:border-ideBorder flex items-center space-x-2">
+                            <div class="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-600"></div>
+                            <span class="text-xs text-gray-500 font-sans">contact.js</span>
+                        </div>
+                        <form class="p-6 font-mono text-sm" onsubmit="event.preventDefault(); alert('POST /api/contact -> 200 OK');">
+                            <div class="mb-4">
+                                <label class="block text-keyword mb-2" data-i18n="form-name">Nombre</label>
+                                <input type="text" class="w-full bg-gray-50 dark:bg-[#0d1117] border border-gray-300 dark:border-ideBorder rounded px-3 py-2 text-gray-900 dark:text-gray-300 focus:outline-none focus:border-accent transition-colors" placeholder="Ingresa tu nombre" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="block text-keyword mb-2" data-i18n="form-email">Correo</label>
+                                <input type="email" class="w-full bg-gray-50 dark:bg-[#0d1117] border border-gray-300 dark:border-ideBorder rounded px-3 py-2 text-gray-900 dark:text-gray-300 focus:outline-none focus:border-accent transition-colors" placeholder="correo@ejemplo.com" required>
+                            </div>
+                            <div class="mb-6">
+                                <label class="block text-keyword mb-2" data-i18n="form-message">Mensaje</label>
+                                <textarea rows="3" class="w-full bg-gray-50 dark:bg-[#0d1117] border border-gray-300 dark:border-ideBorder rounded px-3 py-2 text-gray-900 dark:text-gray-300 focus:outline-none focus:border-accent transition-colors resize-none" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-accent/10 text-accent border border-accent hover:bg-accent hover:text-ideBg font-bold py-2 rounded transition-all" data-i18n="form-btn">
+                                Enviar Mensaje
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maps iframe - Filtro modificado para que no se vea blanco y negro -->
+            <div class="mt-16 reveal reveal-delay-3 bg-white dark:bg-ideCard p-2 rounded-lg border border-gray-200 dark:border-ideBorder shadow-lg">
+                <div class="bg-gray-100 dark:bg-[#0d1117] px-4 py-1 border-b border-gray-200 dark:border-ideBorder mb-2 rounded-t font-mono text-xs text-comment">location.map</div>
+                <iframe 
+                    src="https://www.google.com/maps?q=28.701615959644254,-100.52267620756062&z=18&output=embed" 
+                    width="100%" 
+                    height="350" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    class="rounded dark:opacity-90">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-[#0d1117] border-t border-gray-200 dark:border-ideBorder py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center font-mono text-xs text-gray-500">
+            <p data-i18n="footer-copy">return "© 2026 Daniel Nolberto. Todos los derechos reservados.";</p>
+            <div class="mt-4 md:mt-0 flex space-x-4">
+                <span class="text-accent">●</span>
+                <span data-i18n="footer-built">Practica 2</span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
